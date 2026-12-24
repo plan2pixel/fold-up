@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#efe6d2" />
+    <title>Fold Up</title>
+    <meta name="description" content="A calm Japanese paper folding puzzle. Fold the printed sheet along its creases until it matches the card." />
+    <link rel="icon" href="./favicon.svg" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <section id="start" class="screen start">
+      <div class="sheet-card">
+        <span class="hanko" aria-hidden="true">折</span>
+        <p class="kicker">A paper puzzle</p>
+        <h1>Fold Up</h1>
+        <p class="sub">Each sheet is printed on both sides. Fold it along the dotted creases until it looks exactly like the card. Folding in the wrong order hides the wrong squares.</p>
+        <button type="button" id="btn-play" class="btn primary">Begin folding <small id="play-note"></small></button>
+        <button type="button" id="btn-open-list" class="btn">Choose a sheet</button>
+      </div>
+      <button type="button" class="icon mute corner" aria-label="Sound on">🔊</button>
+    </section>
+
+    <section id="game" class="screen game" hidden>
+      <header class="hud">
+        <button type="button" id="btn-levels" class="icon" aria-label="All sheets">☰</button>
+        <div class="title"><p id="h-name" class="h-name"></p><p id="h-sub" class="h-sub"></p></div>
+        <button type="button" class="icon mute" aria-label="Sound on">🔊</button>
+        <button type="button" id="btn-pause" class="icon" aria-label="Pause">❚❚</button>
+      </header>
+      <div class="table">
+        <aside class="target"><p>Make this</p><canvas id="tv" aria-label="The pattern to make"></canvas></aside>
+        <div class="desk"><canvas id="cv" aria-label="Your sheet. Tap a crease tab to fold."></canvas><p id="toast" class="toast" role="status"></p></div>
+      </div>
+      <footer class="dock">
+        <button type="button" id="btn-undo" class="btn">↶ Unfold</button>
+        <p class="count"><b id="c-folds">0</b><span>folds</span><i>·</i><b id="c-par">0</b><span>best</span></p>
+        <button type="button" id="btn-hint" class="btn">Hint</button>
+      </footer>
+      <div id="win" class="win" hidden>
+        <p id="w-emoji" class="w-emoji"></p>
+        <div><p class="kicker">Folded!</p><h2 id="w-title"></h2><p id="w-stars" class="w-stars"></p><p id="w-line" class="w-line"></p></div>
+        <div class="w-row">
+          <button type="button" id="btn-next" class="btn primary">Next sheet ▶</button>
+          <button type="button" id="btn-again" class="btn">Fold again</button>
+          <button type="button" id="btn-list" class="btn">All sheets</button>
+        </div>
+      </div>
+      <div id="pause" class="overlay" hidden>
+        <div class="sheet-card small">
+          <h2>Paused</h2>
+          <p id="p-line" class="sub"></p>
+          <button type="button" id="btn-resume" class="btn primary">Keep folding</button>
+          <button type="button" id="btn-restart" class="btn">Flatten the sheet</button>
+          <button type="button" id="btn-quit" class="btn ghost">All sheets</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="list" class="screen list" hidden>
+      <header class="list-head"><button type="button" id="btn-list-back" class="icon" aria-label="Back">←</button><h2>Sheets</h2><p id="list-stars" class="list-stars"></p></header>
+      <div id="list-grid" class="list-grid"></div>
+    </section>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
